@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #dce9ff, #f4f7ff);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HEADER */
+    .header {
+      background: #003366;
+      color: white;
+      padding: 20px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+    .logout-btn {
+      background: #ff4d4d;
+      padding: 10px 18px;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .logout-btn:hover {
+      background: #cc0000;
+    }
+
+    /* MAIN */
+    .card {
+      width: 85%;
+      background: white;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SEARCH BAR */
+    .search-section {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .search-section input, select {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    /* COMPANY CARDS */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .company-card {
+      background: #eef4ff;
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 6px solid #003366;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .company-card:hover {
+      transform: translateY(-5px);
+      background: #dbe8ff;
+    }
+    .company-card button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .company-card button:hover {
+      background: #001f44;
+    }
+
+    /* MODAL POPUP */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      width: 40%;
+      padding: 25px;
+      border-radius: 15px;
+      animation: pop 0.4s ease;
+    }
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-btn {
+      background: #ff4d4d;
+      padding: 8px 14px;
+      color: white;
+      border: none;
+      float: right;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Student Dashboard</h1>
+    <a href="login.html" class="logout-btn">Logout</a>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+    <h2>Welcome Student 👋</h2>
+    <p>Find and apply to companies recruiting right now:</p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-section">
+      <input type="text" id="searchInput" placeholder="Search company...">
+      <select id="locationFilter">
+        <option value="">Location</option>
+        <option>Bangalore</option>
+        <option>Pune</option>
+        <option>Hyderabad</option>
+        <option>Chennai</option>
+      </select>
+      <select id="roleFilter">
+        <option value="">Job Role</option>
+        <option>Software Developer</option>
+        <option>System Engineer</option>
+        <option>Cloud Associate</option>
+        <option>Full Stack Developer</option>
+      </select>
+    </div>
+
+    <!-- COMPANY LIST -->
+   <div class="companies-grid" id="companyList">
+
+  <div class="company-card" data-location="India" data-role="Software Developer">
+    <h3>🚀 Tata Consultancy Services (TCS)</h3>
+    <p>Role: Software Developer • Location: India</p>
+    <button onclick="applyJob('https://www.tcs.com/careers')">Apply Now</button>
+  </div>
+
+  <div class="company-card" data-location="Pune" data-role="System Engineer">
+    <h3>💼 Infosys</h3>
+    <p>Role: System Engineer • Location: Pune</p>
+    <button onclick="applyJob('https://www.infosys.com/careers/')">Apply Now</button>
+  </div>
+
+  <div class="company-card" data-location="Hyderabad" data-role="Cloud Associate">
+    <h3>🌐 Wipro</h3>
+    <p>Role: Cloud Associate • Location: Hyderabad</p>
+    <button onclick="applyJob('https://careers.wipro.com/')">Apply Now</button>
+  </div>
+
+  <div class="company-card" data-location="Noida" data-role="Technical Analyst">
+    <h3>🖥 HCL Technologies</h3>
+    <p>Role: Technical Analyst • Location: Noida</p>
+    <button onclick="applyJob('https://www.hcltech.com/careers')">Apply Now</button>
+  </div>
+
+  <div class="company-card" data-location="Bangalore" data-role="IT Operations">
+    <h3>⚡ Accenture</h3>
+    <p>Role: IT Operations • Location: Bangalore</p>
+    <button onclick="applyJob('https://www.accenture.com/in-en/careers')">Apply Now</button>
+  </div>
+
+  <div class="company-card" data-location="Chennai" data-role="Full Stack Developer">
+    <h3>📱 Tech Mahindra</h3>
+    <p>Role: Full Stack Developer • Location: Chennai</p>
+    <button onclick="applyJob('https://careers.techmahindra.com/')">Apply Now</button>
+  </div>
+
+</div>
+
+  <script>
+    // SEARCH FUNCTIONALITY
+    const searchInput = document.getElementById("searchInput");
+    const locationFilter = document.getElementById("locationFilter");
+    const roleFilter = document.getElementById("roleFilter");
+    const companyList = document.getElementById("companyList");
+
+    function filterCompanies() {
+      const searchValue = searchInput.value.toLowerCase();
+      const locationValue = locationFilter.value.toLowerCase();
+      const roleValue = roleFilter.value.toLowerCase();
+
+      document.querySelectorAll(".company-card").forEach(card => {
+        const title = card.querySelector("h3").innerText.toLowerCase();
+        const cardLocation = card.dataset.location.toLowerCase();
+        const cardRole = card.dataset.role.toLowerCase();
+
+        const matchesSearch = title.includes(searchValue);
+        const matchesLocation = !locationValue || cardLocation.includes(locationValue);
+        const matchesRole = !roleValue || cardRole.includes(roleValue);
+
+        card.style.display = matchesSearch && matchesLocation && matchesRole ? "block" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", filterCompanies);
+    locationFilter.addEventListener("change", filterCompanies);
+    roleFilter.addEventListener("change", filterCompanies);
+
+    // MODAL FUNCTIONS
+    function openModal(company, role, location, details) {
+      document.getElementById("modalCompany").innerText = company;
+      document.getElementById("modalRole").innerText = role;
+      document.getElementById("modalLocation").innerText = location;
+      document.getElementById("modalDetails").innerText = details;
+      document.getElementById("detailsModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("detailsModal").style.display = "none";
+    }
+    function applyJob(url) {
+  window.open(url, "_blank");
+}
+
+  </script>
+
+</body>
+</html>

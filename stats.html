@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Statistics | Training & Placement Cell</title>
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* ---------------------- RESET ---------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ---------------------- HEADER ---------------------- */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #002147;
+      padding: 12px 30px;
+      color: #fff;
+      box-shadow: 0px 3px 10px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 55px;
+      height: 55px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
+    .logo h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .navbar ul {
+      display: flex;
+      gap: 25px;
+    }
+
+    .navbar a {
+      color: #fff;
+      font-size: 16px;
+      padding-bottom: 4px;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      border-bottom: 2px solid #00c3ff;
+      color: #00c3ff;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 30px;
+      color: white;
+    }
+
+    /* Responsive Navbar */
+    @media (max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #002147;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        width: 200px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      }
+
+      .navbar.active ul {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* ---------------------- CARD ---------------------- */
+    .card {
+      width: 85%;
+      margin: 40px auto;
+      background: white;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .stats-container h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #002147;
+    }
+
+    .stats-container p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    /* ---------------------- TABLE ---------------------- */
+    .styled-table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .styled-table th {
+      background: #002147;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      text-align: left;
+    }
+
+    .styled-table td {
+      padding: 12px;
+      background: white;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .styled-table tr:hover td {
+      background: #f0f7ff;
+    }
+
+    /* ---------------------- CHART ---------------------- */
+    #placementChart {
+      margin-top: 30px;
+      width: 100%;
+      border-radius: 10px;
+      background: white;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Glow behind chart */
+    .chart-glow {
+      position: relative;
+      padding: 20px;
+    }
+
+    .chart-glow::before {
+      content: "";
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      left: 5%;
+      top: 5%;
+      background: radial-gradient(circle, #00c3ff20, transparent);
+      filter: blur(30px);
+      z-index: -1;
+      border-radius: 20px;
+    }
+
+    /* ---------------------- FOOTER ---------------------- */
+    .site-footer {
+      margin-top: 40px;
+      background: #002147;
+      text-align: center;
+      padding: 15px;
+      color: white;
+      font-size: 15px;
+    }
+  </style>
+
+  <!-- CHART JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Era_University_logo.jpg" alt="ERA University Logo">
+      <h1>Training & Placement Cell</h1>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="stats.html" class="active">Placement Stats</a></li>
+        <li><a href="login.html">Student Login</a></li>
+        <li><a href="recruiter.html">Recruiters</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle">☰</button>
+  </header>
+
+  <!-- Placement Stats -->
+  <main class="card stats-container">
+    <h2>Placement Trends</h2>
+    <p>ERA University has achieved consistent placement growth over the years.</p>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>No. of Students Placed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2023</td><td>80</td></tr>
+        <tr><td>2024</td><td>95</td></tr>
+        <tr><td>2025</td><td>120</td></tr>
+      </tbody>
+    </table>
+
+    <div class="chart-glow">
+      <canvas id="placementChart"></canvas>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© 2025 ERA University - Training & Placement Cell</p>
+  </footer>
+
+  <script>
+    // Navbar toggle
+    const navbar = document.querySelector(".navbar");
+    const menuToggle = document.querySelector(".menu-toggle");
+
+    menuToggle.addEventListener("click", () => {
+      navbar.classList.toggle("active");
+    });
+
+    // Chart.js graph
+    const ctx = document.getElementById("placementChart").getContext("2d");
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ["2023", "2024", "2025"],
+        datasets: [{
+          label: "Students Placed",
+          data: [80, 95, 120],
+          borderColor: "#002147",
+          backgroundColor: "#00c3ff55",
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+          pointRadius: 6,
+          pointBackgroundColor: "#003d73",
+          pointHoverRadius: 9,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
